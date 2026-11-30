@@ -1,13 +1,12 @@
 # CHUNITHM RPC assets
 
-Image assets for ChuniRPC, the Discord Rich Presence client for CHUNITHM Mate
-(SDHD 2.50) and CHUNITHM X-VERSE-X (SDHD 2.47).
+Generic image assets for ChuniRPC, the Discord Rich Presence client for
+CHUNITHM (2.50, 2.47, ...).
 
 ```
 icons/{id}.png         128x128 character portrait, named by character id
 icons/manifest.json    { "<id>": { "name": "...", "image": "<id>.png" } }
-game/mate.png          fallback large image (CHUNITHM Mate)
-game/xversex.png       fallback large image (CHUNITHM X-VERSE-X), when available
+game/{version}.png     optional fallback/large image per game version
 ```
 
 Character icons were extracted from
@@ -18,10 +17,12 @@ game data and converted to PNG.
 
 ```ini
 chara_images_url=https://cdn.jsdelivr.net/gh/BlastoiseVeteran/chunithm-rpc-assets@main/icons/{id}.png
-fallback_image_url=https://cdn.jsdelivr.net/gh/BlastoiseVeteran/chunithm-rpc-assets@main/game/mate.png
+fallback_image_url=https://cdn.jsdelivr.net/gh/BlastoiseVeteran/chunithm-rpc-assets@main/game/2.50.png
 ```
 
-`{id}` is replaced with the character id read from the game. GitHub Pages works
-too: `https://blastoiseveteran.github.io/chunithm-rpc-assets/icons/{id}.png`.
+`{id}` is replaced with the character id read from the game. Add
+`game/<version>.png` for another version and point `fallback_image_url` at it.
+GitHub Pages works too:
+`https://blastoiseveteran.github.io/chunithm-rpc-assets/icons/{id}.png`.
 
 These are image assets extracted for personal use.
