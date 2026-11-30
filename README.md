@@ -1,28 +1,29 @@
-# CHUNITHM RPC assets
+# CHUNITHM RPC asset DB
 
-Generic image assets for ChuniRPC, the Discord Rich Presence client for
-CHUNITHM (2.50, 2.47, ...).
+Image assets for ChuniRPC, the Discord Rich Presence client for CHUNITHM
+(2.50, 2.47, ...).
 
 ```
-icons/{id}.png         128x128 character portrait, named by character id
-icons/manifest.json    { "<id>": { "name": "...", "image": "<id>.png" } }
-game/{version}.png     optional fallback/large image per game version
+chara/{id}.png         128x128 character portrait, named by character id
+chara/manifest.json    { "<id>": { "name": "...", "image": "<id>.png" } }
+jacket/{id}.jpg        256x256 song jacket, named by song id
+jacket/manifest.json   { "<id>": "<id>.jpg" }
+game/{version}.png     optional fallback/logo per version (2.50, ...)
 ```
 
-Character icons were extracted from
-`data/A000/ddsImage/ddsImage<id>/CHU_UI_Character_<id/10>_00_02.dds` in the
-game data and converted to PNG.
+Character icons: `data/A000/ddsImage/ddsImage<id>/CHU_UI_Character_<id/10>_00_02.dds`.
+Song jackets: `music/music<id>/CHU_UI_Jacket_<id>.dds`, 256x256 JPEG.
 
 ## Usage with ChuniRPC
 
 ```ini
-chara_images_url=https://cdn.jsdelivr.net/gh/BlastoiseVeteran/chunithm-rpc-assets@main/icons/{id}.png
-fallback_image_url=https://cdn.jsdelivr.net/gh/BlastoiseVeteran/chunithm-rpc-assets@main/game/2.50.png
+chara_images_url=https://cdn.jsdelivr.net/gh/BlastoiseVeteran/chunirpc-asset-db@main/chara/{id}.png
+jacket_images_url=https://cdn.jsdelivr.net/gh/BlastoiseVeteran/chunirpc-asset-db@main/jacket/{id}.jpg
+fallback_image_url=https://cdn.jsdelivr.net/gh/BlastoiseVeteran/chunirpc-asset-db@main/game/2.50.png
 ```
 
-`{id}` is replaced with the character id read from the game. Add
-`game/<version>.png` for another version and point `fallback_image_url` at it.
-GitHub Pages works too:
-`https://blastoiseveteran.github.io/chunithm-rpc-assets/icons/{id}.png`.
+`{id}` is the character id / song id read from the game. If
+`fallback_image_url` is left empty the client uses the `chunithm` Discord
+application asset instead.
 
 These are image assets extracted for personal use.
