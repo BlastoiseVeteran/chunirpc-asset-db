@@ -1,5 +1,5 @@
 # ChuniRPC Asset Database
-(Looking for ChuniRPC? [Click here.](https://github.com/BlastoiseVeteran/chunirpc))
+*(Looking for ChuniRPC? [Click here.](https://github.com/BlastoiseVeteran/chunirpc))*
 
 A database of images for use with ChuniRPC.
 This database is manually maintained, so if an image is missing or you would like an
