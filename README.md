@@ -11,6 +11,9 @@ files. For example, the `Chara.xml` for Chuni Penguin reports a character ID of 
 would use `chara\0.png` to refer to the image of Chuni Penguin. This applies to song jackets
 just the same.
 
+Game thumbnails are simply named after the game's subtitle. For example, for CHUNITHM Mate
+would be `game\Mate.png`.
+
 ## Attributions
 You are free to use this database for your own projects. If you do, please credit this
 repository in your README, ideally under a dedicated Credits section.
